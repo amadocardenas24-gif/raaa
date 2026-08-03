@@ -1,0 +1,20 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Cargamos A-Frame desde la nube de forma limpia -->
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <!-- Cargamos MindAR para el reconocimiento de imagen -->
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-image="imageTargetSrc: card.mind;" ...>
+      <a-assets>
+        <video id="vid" src="video.mp4" preload="auto" response-type="arraybuffer" loop crossorigin webkit-playsinline playsinline></video>
+      </a-assets>
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-video src="#vid" position="0 0 0.1" width="1" height="0.5625" rotation="0 0 0"></a-video>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>
