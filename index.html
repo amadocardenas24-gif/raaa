@@ -1,0 +1,35 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <a-scene mindar-image="imageTargetSrc: https://cdn.jsdelivr.net/gh/hiukim/mind-ar-js@1.2.5/examples/image-tracking/assets/card-example/card.mind;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      <a-assets>
+        <!-- Elemento de video HTML5 -->
+        <video id="vid" src="URL_DE_TU_VIDEO.mp4" preload="auto" response-type="arraybuffer" loop crossorigin webkit-playsinline playsinline></video>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      <a-entity mindar-image-target="targetIndex: 0">
+        <!-- Plano que muestra el video cuando se detecta la imagen -->
+        <a-video src="#vid" position="0 0 0.1" width="1" height="0.5625" rotation="0 0 0"></a-video>
+      </a-entity>
+    </a-scene>
+
+    <script>
+      // Script adicional para asegurar que el video se reproduzca al detectar el marcador
+      const videoElement = document.querySelector("#vid");
+      const targetElement = document.querySelector('[mindar-image-target]');
+
+      targetElement.addEventListener("targetFound", event => {
+        videoElement.play();
+      });
+
+      targetElement.addEventListener("targetLost", event => {
+        videoElement.pause();
+      });
+    </script>
+  </body>
+</html>
